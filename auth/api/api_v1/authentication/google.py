@@ -1,18 +1,19 @@
 import uuid
 
-import httpx
-from fastapi import APIRouter, Request, Response, Depends
+from fastapi import APIRouter, Request, Depends
 from fastapi.responses import RedirectResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.schemas.token import SessionCreate
 from core.schemas.user import UserRead
 from crud.tokens import create_session
-from .helpers import (validate_google_id,
-                      create_and_set_tokens_to_cookie,
-                      get_json_google_token,
-                      get_google_user_payload,
-                      get_session_name)
+from .helpers import (
+    validate_google_id,
+    create_and_set_tokens_to_cookie,
+    get_json_google_token,
+    get_google_user_payload,
+    get_session_name,
+)
 
 import urllib.parse
 from typing import Annotated
